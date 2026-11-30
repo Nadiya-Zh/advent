@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Ресурсний адвент-календар 2026</title>
+    <style>
+         :root {
+            --bg: #f3f8fb;
+            --card: #fff;
+            --tx: #17323d;
+            --mu: #5d7480;
+            --ac: #1f7a8c;
+            --ok: #2e9e6b;
+            --lk: #dfe8ee;
+            --bd: #cfdde5;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+        
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0f1d26;
+                --card: #182a36;
+                --tx: #e8f1f5;
+                --mu: #9bb2bd;
+                --ac: #5cc0d4;
+                --ok: #52c58f;
+                --lk: #14232d;
+                --bd: #2a4350
+            }
+        }
+        
+        :root[data-theme="dark"] {
+            --bg: #0f1d26;
+            --card: #182a36;
+            --tx: #e8f1f5;
+            --mu: #9bb2bd;
+            --ac: #5cc0d4;
+            --ok: #52c58f;
+            --lk: #14232d;
+            --bd: #2a4350
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--tx);
+            font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+        }
+        
+        main {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 20px 16px 40px
+        }
+        
+        h1 {
+            margin: 0 0 4px;
+            font-size: 1.7rem
+        }
+        
+        .sub {
+            color: var(--mu);
+            margin: 0 0 14px
+        }
+        
+        .bar {
+            height: 10px;
+            background: var(--lk);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 6px 0
+        }
+        
+        .bar i {
+            display: block;
+            height: 100%;
+            background: var(--ok);
+            width: 0;
+            transition: width .3s
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            margin: 8px 0 16px;
+            color: var(--mu);
+            font-size: .92rem
+        }
+        
+        button {
+            font: inherit;
+            cursor: pointer
+        }
+        
+        .ghost {
+            background: none;
+            border: 1px solid var(--bd);
+            color: var(--tx);
+            border-radius: 8px;
+            padding: 6px 10px
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px
+        }
+        
+        .day {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            padding: 10px;
+            min-height: 112px;
+            text-align: left;
+            color: var(--tx);
+            display: flex;
+            flex-direction: column;
+            gap: 4px
+        }
+        
+        .day .n {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--ac)
+        }
+        
+        .day .t {
+            font-size: .85rem;
+            line-height: 1.3
+        }
+        
+        .day.lock {
+            background: var(--lk);
+            color: var(--mu);
+            cursor: not-allowed
+        }
+        
+        .day.lock .n {
+            color: var(--mu)
+        }
+        
+        .day.today {
+            outline: 3px solid var(--ac)
+        }
+        
+        .day.done {
+            border-color: var(--ok)
+        }
+        
+        .day.done .n::after {
+            content: " ✓";
+            color: var(--ok)
+        }
+        
+        dialog {
+            border: 1px solid var(--bd);
+            border-radius: 16px;
+            background: var(--card);
+            color: var(--tx);
+            max-width: 460px;
+            width: calc(100% - 32px);
+            padding: 20px
+        }
+        
+        dialog::backdrop {
+            background: rgba(0, 0, 0, .5)
+        }
+        
+        .em {
+            font-size: 2.2rem
+        }
+        
+        .tip {
+            background: var(--lk);
+            border-left: 4px solid var(--ac);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin: 12px 0;
+            font-size: .95rem
+        }
+        
+        .tip b {
+            display: block;
+            color: var(--ac);
+            font-size: .8rem;
+            text-transform: uppercase;
+            letter-spacing: .04em
+        }
+        
+        .main {
+            background: var(--ac);
+            color: #fff;
+            border: 0;
+            border-radius: 10px;
+            padding: 9px 14px
+        }
+        
+        .src {
+            margin-top: 28px;
+            font-size: .9rem;
+            color: var(--mu)
+        }
+        
+        .src h2 {
+            font-size: 1.05rem;
+            color: var(--tx)
+        }
+        
+        .src li {
+            margin-bottom: 4px
+        }
+        
+        .note {
+            font-size: .8rem;
+            color: var(--mu);
+            margin-top: 14px
+        }
+        
+        h3 {
+            font-size: 1.05rem;
+            margin: 22px 0 8px
+        }
+        
+        .sh {
+            background: var(--lk);
+            border: 1px dashed var(--ac);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin: 12px 0;
+            font-size: .92rem
+        }
+        
+        .sh a {
+            color: var(--ac);
+            font-weight: 600
+        }
+        
+        input {
+            font: inherit;
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--bd);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--tx)
+        }
+        
+        :root {
+            --bg: #fff6ea;
+            --card: #fffdf8;
+            --tx: #2b1d1a;
+            --mu: #7a6258;
+            --ac: #c0392b;
+            --ok: #2e7d4f;
+            --lk: #f4e5d3;
+            --bd: #e8d3b9;
+            --gd: #e0a82e;
+            --sn: rgba(110, 150, 200, .45)
+        }
+        
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0c1a2b;
+                --card: #142a42;
+                --tx: #f1f5f9;
+                --mu: #a9bccd;
+                --ac: #ff8d7d;
+                --ok: #6fd49a;
+                --lk: #10223a;
+                --bd: #2c4a68;
+                --gd: #f5c85a;
+                --sn: rgba(255, 255, 255, .7)
+            }
+            :root:not([data-theme="light"]) .main {
+                color: #2b0f0b
+            }
+        }
+        
+        :root[data-theme="dark"] {
+            --bg: #0c1a2b;
+            --card: #142a42;
+            --tx: #f1f5f9;
+            --mu: #a9bccd;
+            --ac: #ff8d7d;
+            --ok: #6fd49a;
+            --lk: #10223a;
+            --bd: #2c4a68;
+            --gd: #f5c85a;
+            --sn: rgba(255, 255, 255, .7)
+        }
+        
+        :root[data-theme="dark"] .main {
+            color: #2b0f0b
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle, var(--sn) 1.5px, transparent 2.2px) 0 0/90px 90px, radial-gradient(circle, var(--sn) 1px, transparent 1.8px) 40px 40px/60px 60px;
+            animation: sn 45s linear infinite
+        }
+        
+        @keyframes sn {
+            to {
+                background-position: 0 900px, 40px 940px
+            }
+        }
+        
+        @keyframes tw {
+            from {
+                opacity: .55
+            }
+            to {
+                opacity: 1
+            }
+        }
+        
+        main {
+            position: relative;
+            z-index: 1
+        }
+        
+        .gl {
+            height: 16px;
+            margin: 0 -16px 14px;
+            background: radial-gradient(circle at 10px 8px, #e74c3c 5px, transparent 6px) 0 0/60px 16px, radial-gradient(circle at 30px 8px, #f5c451 5px, transparent 6px) 0 0/60px 16px, radial-gradient(circle at 50px 8px, #2ecc71 5px, transparent 6px) 0 0/60px 16px;
+            animation: tw 1.6s ease-in-out infinite alternate
+        }
+        
+        h1 {
+            color: var(--ac)
+        }
+        
+        h3 {
+            color: var(--ac);
+            border-bottom: 2px dashed var(--gd);
+            padding-bottom: 4px
+        }
+        
+        .bar i {
+            background: linear-gradient(90deg, var(--ac), var(--gd))
+        }
+        
+        .day {
+            border-top: 4px solid var(--ac)
+        }
+        
+        .day:nth-child(even) {
+            border-top-color: var(--ok)
+        }
+        
+        .day.lock {
+            border-top-color: var(--bd)
+        }
+        
+        .day.today {
+            outline: 3px solid var(--gd);
+            box-shadow: 0 0 16px var(--gd)
+        }
+        
+        .day.done {
+            border-color: var(--ok);
+            border-top-color: var(--gd)
+        }
+        
+        dialog {
+            border: 2px solid var(--gd)
+        }
+        
+        @media (prefers-reduced-motion:reduce) {
+            body::before,
+            .gl {
+                animation: none
+            }
+        }
+        
+        .gc {
+            margin: 28px 0 8px;
+            padding: 22px 18px;
+            text-align: center;
+            border-radius: 16px;
+            border: 2px solid var(--gd);
+            background: var(--card);
+            box-shadow: 0 0 22px rgba(224, 168, 46, .35)
+        }
+        
+        .gc.lockc {
+            background: var(--lk);
+            border-style: dashed;
+            color: var(--mu);
+            box-shadow: none;
+            padding: 16px
+        }
+        
+        .gc h2 {
+            color: var(--ac);
+            margin: 6px 0
+        }
+        
+        .gc .gem {
+            font-size: 2.4rem
+        }
+        
+        .gc .tip {
+            text-align: left
+        }
+        
+        .gc .sg {
+            font-weight: 600;
+            color: var(--ac);
+            margin: 8px 0 0
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="gl"></div>
+        <h1>🎄 Ресурсний адвент-календар ✨</h1>
+        <p class="sub">Грудень 2026. П’ятий ювілейний адвент-календар Онлайн-ліцею УСПІХ. 24 дні, чотири тематичні тижні. Щодня відкривається одне нове завдання від психолога: коротке й добровільне. Завдання з позначкою 💬 виконуємо разом у чаті.</p>
+        <div class="bar"><i id="pb"></i></div>
+        <div class="row"><span id="st"></span><button class="ghost" id="pv">Режим психолога</button></div>
+        <div id="g"></div>
+        <section class="gc lockc" id="gc"></section>
+
+        <section class="src">
+
+            <p class="note">Завдання мають ресурсний, а не терапевтичний характер. Якщо вправа викликає сильний дискомфорт, її можна пропустити; за потреби зверніться до шкільного психолога чи близької людини.</p>
+        </section>
+    </main>
+
+    <dialog id="dl">
+        <div class="em" id="de"></div>
+        <h2 id="dt" style="margin:4px 0"></h2>
+        <p id="dk"></p>
+        <div class="sh" id="ds" hidden><b>💬 Спільне завдання</b><br>Поділіться в чаті. Чат модерує психолог: не пишіть особистих даних і не оцінюйте чужі відповіді.<br><a id="dlk" target="_blank" rel="noopener" hidden>Відкрити чат</a><span id="dn"></span></div>
+        <div class="tip"><b>Порада психолога</b><span id="dp"></span></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button class="ghost" id="dc">Закрити</button>
+            <button class="main" id="dd"></button>
+        </div>
+    </dialog>
+    <dialog id="pd">
+        <h3 style="margin-top:0">Режим психолога</h3><input type="password" id="pi" placeholder="Пароль" autocomplete="off">
+        <p class="note" id="pe"></p>
+        <div style="display:flex;gap:8px;justify-content:flex-end"><button class="ghost" id="pc">Скасувати</button><button class="main" id="pok">Увійти</button></div>
+    </dialog>
+
+    <script>
+        var Y = 2026;
+        var D = [
+            ["⭐", "Три хороші події", "Згадайте 3 хороші події цього року й запишіть їх.", "Звичка помічати хороше тренує увагу до ресурсу."],
+            ["💛", "Три «дякую» собі", "Назвіть три речі, за які ви вдячні собі.", "Дякуйте за зусилля, а не лише за результат."],
+            ["🕯️", "Світло дня", "Увімкніть гірлянду чи безпечну свічку й назвіть, що сьогодні вас потішило.", "Ритуали затишку допомагають відчути безпеку."],
+            ["📝", "Вдячність за рік", "Випишіть події, людей і досвід, за які вдячні 2026 року.", "Для вдячності корисно шукати конкретні деталі."],
+            ["☕", "Маленька радість", "Знайдіть одну дрібну радість на 5 хвилин: чай, музика, плед чи прогулянка.", "Малі приємності теж є ресурсом."],
+            ["🌟", "Мої радості року", "Згадайте радість цього року й поділіться нею в чаті.", "Чуже тепло теж підтримує.", 1],
+            ["🌬️", "3 хвилини для себе", "6 повільних циклів дихання: вдих на 4 секунди, видих на 6.", "Довший видих допомагає тілу заспокоїтися."],
+            ["🤸", "Зимова руханка", "3 хвилини легкої розтяжки: шия, плечі, спина.", "Рух знімає м’язову напругу."],
+            ["📵", "Пауза без телефона", "30 хвилин без телефона. Чим заповните цей час?", "Помітьте, що з’являється замість гортання стрічки."],
+            ["🚶", "Прогулянка", "15 хвилин на свіжому повітрі. Помічайте зимові деталі.", "Світло й рух підтримують настрій."],
+            ["🌙", "Вечір без поспіху", "За 30 хвилин до сну приглушіть світло й відкладіть екрани.", "Спокійний вечір допомагає кращому сну."],
+            ["🛁", "Мій спосіб відпочити", "Оберіть спосіб розслабитись і розкажіть про нього в чаті.", "Корисно мати кілька власних способів.", 1],
+            ["✨", "Мрія на зиму", "Напишіть 2–3 речення про свою мрію на цю зиму або намалюйте її.", "Конкретна мрія надихає краще за загальну."],
+            ["🎨", "Малюнок настрою", "Передайте настрій кольорами й лініями. Підпишіть малюнок одним словом.", "Тут немає «гарно» чи «погано», є ваші відчуття."],
+            ["🧵", "Ручна майстерня", "Зробіть новорічну прикрасу чи листівку власноруч.", "Творчість заспокоює, навіть якщо результат неідеальний."],
+            ["🎧", "Зимовий плейлист", "Пригадайте улюблену пісню й поділіться її назвою.", "Музика швидко повертає тепле відчуття."],
+            ["📖", "10 хвилин читання", "Оберіть щось цікаве й почитайте 10 хвилин.", "Читання перемикає увагу з тривожних думок."],
+            ["✍️", "Зимовий вірш", "Складіть чотирирядковий вірш про зиму й прочитайте один рядок у чаті.", "Римування — це гра, а не іспит.", 1],
+            ["💌", "Добре слово", "Напишіть приємне повідомлення людині, з якою рідко спілкуєтесь.", "Доброта радує обох."],
+            ["🤝", "Маленька доброта", "Оберіть одну добру справу: щире «дякую», допомога чи тепле слово.", "Дрібна доброта теж має значення."],
+            ["📞", "Теплий дзвінок", "Зателефонуйте близькій людині просто так.", "Живий голос підтримує сильніше за текст."],
+            ["🎁", "Маленький подарунок", "Підготуйте комусь невеликий подарунок: листівку, малюнок чи слова.", "Подарунок не мусить бути дорогим."],
+            ["🛋️", "Доброта до себе", "Запишіть одну справу, яку можна не робити цього тижня.", "Відпочинок теж частина продуктивності."],
+            ["🎆", "Побажання всім", "Напишіть у чаті коротке тепле побажання для всіх учасників.", "Ви багато зробили. Це варто визнати.", 1]
+        ];
+        var CHAT_URL = "https://padlet.com/zhavrukno/padlet-s025y332eiwj9f56phhx";
+        var HASH = "d20de82595f6e7516f8ab40eeec6d75e829692549aea3f4b5ec61f31517bfd88";
+        var TL = ["Вдячність", "Тіло", "Творчість", "Добро"],
+            TE = ["💛", "🤸", "🎨", "🤝"];
+        var done = {},
+            prev = false;
+        try {
+            done = JSON.parse(localStorage.getItem("adv26") || "{}")
+        } catch (e) {}
+
+        function save() {
+            try {
+                localStorage.setItem("adv26", JSON.stringify(done))
+            } catch (e) {}
+        }
+
+        function open_() {
+            if (prev) return D.length;
+            var n = new Date();
+            if (n < new Date(Y, 11, 1)) return 0;
+            if (n >= new Date(Y, 11, D.length + 1)) return D.length;
+            return n.getDate();
+        }
+        var cur = 0,
+            N = D.length;
+
+        function render() {
+            var o = open_(),
+                g = document.getElementById("g");
+            g.innerHTML = "";
+            var real = prev ? -1 : o,
+                c = 0;
+            for (var t = 0; t < 4; t++) {
+                var h = document.createElement("h3");
+                h.textContent = "Тиждень " + (t + 1) + " · " + TE[t] + " " + TL[t] + " (" + (t * 6 + 1) + "–" + (t * 6 + 6) + " грудня)";
+                g.appendChild(h);
+                var gr = document.createElement("div");
+                gr.className = "grid";
+                for (var i = t * 6; i < t * 6 + 6; i++) {
+                    (function(i) {
+                        var d = D[i],
+                            n = i + 1,
+                            b = document.createElement("button");
+                        var lk = n > o,
+                            dn = done[n];
+                        if (dn) c++;
+                        b.className = "day" + (lk ? " lock" : "") + (n === real ? " today" : "") + (dn ? " done" : "");
+                        b.innerHTML = '<span class="n">' + n + '</span><span class="t">' + (lk ? "🎁 відкриється " + n + " грудня" : d[0] + " " + d[1] + (d[4] ? " 💬" : "")) + '</span>';
+                        if (lk) b.setAttribute("aria-disabled", "true");
+                        else b.onclick = function() {
+                            show(i)
+                        };
+                        gr.appendChild(b);
+                    })(i)
+                }
+                g.appendChild(gr);
+            }
+            var gc = document.getElementById("gc");
+            if (o >= N) {
+                gc.className = "gc";
+                gc.innerHTML = '<div class="gem">🎄✨🎁</div><h2>З Новим роком і Різдвом!</h2><p>Дякуємо, що були з нами всі 24 дні п’ятого адвент-календаря Онлайн-ліцею «УСПІХ». Нехай новий рік принесе спокій, добрі новини й людей, поруч з якими тепло. Бережіть себе й одне одного!</p><div class="tip"><b>Порада психолога</b>Підсумок року — це не оцінка себе, а подяка собі за те, що ви впоралися. Оберіть одну опору цього року й візьміть її з собою в січень.</div><p class="sg">З теплом, ваш психолог і команда Онлайн-ліцею «УСПІХ»</p>'
+            } else {
+                gc.className = "gc lockc";
+                gc.textContent = "🎁 Святкова листівка відкриється 24 грудня"
+            }
+            document.getElementById("pb").style.width = (c / N * 100) + "%";
+            var s = c + " із " + N + " виконано. ";
+            if (!prev) {
+                if (o === 0) s += "Календар відкриється 1 грудня.";
+                else if (o < N) s += "Сьогодні відкрито завдань: " + o + ". Наступне з’явиться опівночі.";
+                else s += "Усі завдання відкриті.";
+            } else s += "Режим перегляду: відкриті всі дні.";
+            document.getElementById("st").textContent = s;
+        }
+
+        function show(i) {
+            var d = D[i];
+            cur = i + 1;
+            document.getElementById("de").textContent = d[0];
+            document.getElementById("dt").textContent = "День " + cur + ". " + d[1];
+            document.getElementById("dk").textContent = d[2];
+            document.getElementById("dp").textContent = d[3];
+            var sh = document.getElementById("ds"),
+                a = document.getElementById("dlk");
+            sh.hidden = !d[4];
+            if (CHAT_URL.indexOf("https://") === 0) {
+                a.href = CHAT_URL;
+                a.hidden = false;
+                document.getElementById("dn").textContent = "";
+            } else {
+                a.hidden = true;
+                document.getElementById("dn").textContent = "Посилання на чат надасть психолог.";
+            }
+            document.getElementById("dd").textContent = done[cur] ? "Зняти позначку" : "Зроблено ✓";
+            document.getElementById("dl").showModal();
+        }
+
+        function $(i) {
+            return document.getElementById(i)
+        }
+        $("dc").onclick = function() {
+            $("dl").close()
+        };
+        $("dd").onclick = function() {
+            if (done[cur]) delete done[cur];
+            else done[cur] = 1;
+            save();
+            $("dl").close();
+            render();
+        };
+        async function sha(s) {
+            var b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+            return Array.from(new Uint8Array(b)).map(function(x) {
+                return x.toString(16).padStart(2, "0")
+            }).join("")
+        }
+        $("pv").onclick = function() {
+            if (prev) {
+                prev = false;
+                this.textContent = "Режим психолога";
+                render();
+                return
+            }
+            $("pi").value = "";
+            $("pe").textContent = "";
+            $("pd").showModal();
+            $("pi").focus();
+        };
+        $("pc").onclick = function() {
+            $("pd").close()
+        };
+        $("pi").onkeydown = function(e) {
+            if (e.key === "Enter") $("pok").click()
+        };
+        $("pok").onclick = async function() {
+            var ok = false;
+            try {
+                ok = (await sha($("pi").value)) === HASH
+            } catch (e) {
+                $("pe").textContent = "Не вдалося перевірити пароль у цьому браузері.";
+                return
+            }
+            if (ok) {
+                prev = true;
+                $("pd").close();
+                $("pv").textContent = "Вийти з режиму психолога";
+                render()
+            } else $("pe").textContent = "Невірний пароль.";
+        };
+        render();
+        setInterval(render, 60000);
+    </script>
+</body>
+
+</html>
